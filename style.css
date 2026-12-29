@@ -16,3 +16,53 @@
 .planet{will-change:left,top;}
 @media(max-width:900px){.orbit-6{width:460px;height:460px;}}
 @media(max-width:600px){.orbit-6{width:398px;height:398px;}.planet-6{width:14px;height:14px;}}
+
+/* CSS-driven solar orbits: each planet is a child of its rotating ring. */
+.solar{position:relative;isolation:isolate;overflow:visible;}
+.solar .orbit{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ border:1px solid #c8a66b38;border-radius:50%;
+ pointer-events:none;z-index:1;
+ animation:solar-orbit 24s linear infinite !important;
+ will-change:transform;
+}
+.solar .orbit-1{width:140px;height:140px;animation-duration:12s !important;}
+.solar .orbit-2{width:215px;height:215px;animation-duration:18s !important;animation-direction:reverse !important;}
+.solar .orbit-3{width:290px;height:290px;animation-duration:25s !important;}
+.solar .orbit-4{width:365px;height:365px;animation-duration:32s !important;animation-direction:reverse !important;}
+.solar .orbit-5{width:440px;height:440px;animation-duration:40s !important;}
+.solar .orbit-6{width:520px;height:520px;animation-duration:48s !important;animation-direction:reverse !important;}
+.solar .planet{
+ position:absolute;left:100%;top:50%;transform:translate(-50%,-50%);
+ pointer-events:auto;z-index:8;
+}
+.solar .planet:hover,.solar .planet:focus-visible{transform:translate(-50%,-50%) scale(1.65);}
+.solar .planet-1{width:16px;height:16px;background:#8fc6a8;color:#8fc6a8;box-shadow:0 0 18px #8fc6a8;}
+.solar .planet-2{width:15px;height:15px;background:#e0b96e;color:#e0b96e;}
+.solar .planet-3{width:19px;height:19px;background:#83b4d4;color:#83b4d4;}
+.solar .planet-4{width:13px;height:13px;background:#b7a28a;color:#b7a28a;}
+.solar .planet-5{width:18px;height:18px;background:#bd8063;color:#bd8063;}
+.solar .planet-6{width:12px;height:12px;background:#a99bce;color:#a99bce;}
+@keyframes solar-orbit{
+ from{transform:translate(-50%,-50%) rotate(0deg);}
+ to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+@media(max-width:600px){
+ .solar .orbit-1{width:112px;height:112px;}
+ .solar .orbit-2{width:170px;height:170px;}
+ .solar .orbit-3{width:228px;height:228px;}
+ .solar .orbit-4{width:286px;height:286px;}
+ .solar .orbit-5{width:344px;height:344px;}
+ .solar .orbit-6{width:398px;height:398px;}
+}
+/* Keep the requested solar-system motion even when the OS reduces other page animations. */
+@media(prefers-reduced-motion:reduce){
+ .solar .orbit{animation-duration:24s !important;}
+ .solar .orbit-1{animation-duration:12s !important;}
+ .solar .orbit-2{animation-duration:18s !important;}
+ .solar .orbit-3{animation-duration:25s !important;}
+ .solar .orbit-4{animation-duration:32s !important;}
+ .solar .orbit-5{animation-duration:40s !important;}
+ .solar .orbit-6{animation-duration:48s !important;}
+}
