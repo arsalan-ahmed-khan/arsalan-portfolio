@@ -8,3 +8,7 @@
 .planet:hover,.planet:focus-visible{transform:translate(-50%,-50%) scale(1.65);outline:2px solid #fff9;outline-offset:5px;filter:brightness(1.35)}
 .planet::after{content:attr(data-label);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);padding:6px 8px;border:1px solid #c7a66b88;border-radius:2px;background:#090b10f2;color:#e6d4b0;font:8px var(--mono);letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
 .planet:hover::after,.planet:focus-visible::after{opacity:1}
+
+/* Sixth orbit for LeafLens */
+.orbit-6{width:510px;height:510px;animation-duration:68s;}
+@media(max-width:600px){.orbit-6{width:398px;height:398px;}}
